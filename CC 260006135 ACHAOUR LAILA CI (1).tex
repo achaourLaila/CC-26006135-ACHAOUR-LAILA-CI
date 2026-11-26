@@ -1,0 +1,389 @@
+% =====================================================================
+%  RAPPORT À COMPLÉTER
+%  Examen individuel (Partie B) : projet de science des données
+%  appliqué à la finance. S7 FIN et CI, cours BD & DS, ENCG-2026.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\frenchsetup{StandardLists=true}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[labelsep=colon]{caption}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+
+% ========== Mise en page et commandes du gabarit ==========
+\addto\captionsfrench{%
+  \renewcommand{\tablename}{Tableau}%
+  \renewcommand{\refname}{Références et citations}}
+\setlist{itemsep=1pt,topsep=3pt}
+\setlength{\emergencystretch}{2em}
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {1.2ex \@plus 0.4ex \@minus 0.2ex}{-1em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\newcounter{nbacompleter}
+\DeclareRobustCommand{\acompleter}[1]{%
+  \stepcounter{nbacompleter}\textcolor{red}{\textit{[À compléter : #1]}}}
+\DeclareRobustCommand{\acel}[1]{%
+  \stepcounter{nbacompleter}\textcolor{red}{\textit{#1}}}
+
+% \insererfigure{fichier}{légende}{étiquette}
+\newcommand{\insererfigure}[3]{%
+  \begin{figure}[htbp]
+    \centering
+    \IfFileExists{#1}{\includegraphics[width=0.62\linewidth]{#1}}{%
+      \IfFileExists{figures/#1}{\includegraphics[width=0.62\linewidth]{figures/#1}}{%
+        \IfFileExists{../figures/#1}{\includegraphics[width=0.62\linewidth]{../figures/#1}}{%
+          \fbox{\parbox[c][2.4cm][c]{0.6\linewidth}{\centering\small
+            Figure à insérer : \texttt{\detokenize{#1}}}}}}}
+    \caption{#2}
+    \label{#3}
+  \end{figure}}
+
+% ---------- VOTRE LIEN GITHUB ----------
+\newcommand{\lienDepot}{https://github.com/achaourLaila/CC-26006135-ACHAOUR-LAILA-CI}
+% ---------------------------------------
+\newcommand{\lienParDefaut}{https://github.com/identifiant/CodeApogee-Nom-Groupe}
+\newcommand{\afficherlien}{%
+  \ifx\lienDepot\lienParDefaut
+    \stepcounter{nbacompleter}\textcolor{red}{\expandafter\url\expandafter{\lienDepot}}%
+  \else
+    \expandafter\url\expandafter{\lienDepot}%
+  \fi}
+
+\newcommand{\photo}[1]{\includegraphics[width=3.5cm,height=4.5cm,keepaspectratio]{#1}}
+\newcommand{\insererphoto}{%
+  \IfFileExists{photo_etudiant.jpg}{\photo{photo_etudiant.jpg}}{%
+    \IfFileExists{photo_etudiant.png}{\photo{photo_etudiant.png}}{%
+    \IfFileExists{photo_modele.png}{\stepcounter{nbacompleter}\photo{photo_modele.png}\\[3pt]%
+      {\scriptsize\textcolor{red}{\textit{Remplacez par votre photo}}}}{%
+      \fbox{\parbox[c][4.5cm][c]{3.5cm}{\centering\small\textcolor{red}{\textit{Photo de\\ l'étudiant(e)}}\\[4pt]
+        \scriptsize\texttt{photo\_etudiant.jpg}}}}}}}
+
+\newcommand{\fichierlogouniv}{logo_universite_hassan1.png}
+\newcommand{\fichierlogo}{logo_encg_settat.png}
+\newcommand{\chercherimage}[5]{%
+  \IfFileExists{#1}{\includegraphics[#2]{#1}}{%
+    \IfFileExists{figures/#1}{\includegraphics[#2]{figures/#1}}{%
+      \IfFileExists{../figures/#1}{\includegraphics[#2]{../figures/#1}}{%
+        \fbox{\parbox[c][#4][c]{#3}{\centering\small #5\\[2pt]
+          \tiny\texttt{\detokenize\expandafter{#1}}}}}}}}
+\newcommand{\insererlogouniv}{\chercherimage{\fichierlogouniv}{height=1.9cm}{5.2cm}{1.9cm}{Logo de l'Université Hassan 1\ier}}
+\newcommand{\insererlogo}{\chercherimage{\fichierlogo}{height=2.5cm}{2.5cm}{2.5cm}{Logo de l'ENCG Settat}}
+\AtEndDocument{\ifnum\value{nbacompleter}>0
+  \typeout{ATTENTION : il reste \arabic{nbacompleter} élément(s) à compléter.}\fi}
+% ===========================================================================
+
+
+\begin{document}
+
+% PAGE DE GARDE — structure du gabarit conservée, contenu adapté au projet 31
+\begin{titlepage}
+  \centering
+  \noindent
+  \begin{minipage}[c]{0.5\linewidth}\raggedright\insererlogouniv\end{minipage}%
+  \begin{minipage}[c]{0.5\linewidth}\raggedleft\insererlogo\end{minipage}\par
+  \vspace{0.9cm}
+  {\large Université Hassan 1\ier{} de Settat}\par
+  \vspace{0.2cm}
+  {\Large\bfseries École Nationale de Commerce et de Gestion de Settat}\par
+  {\large ENCG Settat}\par
+  \vspace{1.3cm}
+  \rule{\linewidth}{0.8pt}\par
+  \vspace{0.5cm}
+  {\large Projet de commerce international et analyse des données}\par
+  \vspace{0.3cm}
+  {\Large Rapport du projet n\textsuperscript{o} 31}\par
+  \vspace{0.5cm}
+  {\LARGE\bfseries Tableau de bord marocain du commerce extérieur}\par
+  \vspace{0.25cm}
+  {\large Analyse des échanges de marchandises, 2019--2024}\par
+  \vspace{0.5cm}
+  \rule{\linewidth}{0.8pt}\par
+  \vfill
+  \begin{minipage}[c]{0.68\linewidth}
+  \large
+  \begin{tabular}{@{}ll@{}}
+    Réalisé par & Laila Achaour\\[3pt]
+    Filière & Commerce international\\[3pt]
+    Enseignant & A. Larhlimi\\[3pt]
+    Source principale & UN Comtrade
+  \end{tabular}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.28\linewidth}
+    \centering\insererphoto
+  \end{minipage}\par
+  \vspace{0.6cm}
+  {\large\textbf{Dépôt GitHub :} \afficherlien}\par
+  \vfill
+  {\large Année universitaire 2026--2027}\par
+  Remis le \today
+\end{titlepage}
+
+\tableofcontents
+\listoffigures
+\listoftables
+\newpage
+
+\section{Introduction}
+\label{sec:introduction}
+
+\paragraph{Contexte.} Le commerce extérieur montre les échanges de marchandises entre le Maroc et le reste du monde. Son suivi aide les entreprises exportatrices et les organismes publics à repérer les produits performants, les marchés importants et les postes qui contribuent au déficit commercial.
+
+\paragraph{Problématique.} Quels sont les principaux déséquilibres du commerce extérieur marocain entre 2019 et 2024, par produit et par partenaire, et comment un tableau de bord peut-il faciliter leur suivi ?
+
+\paragraph{Objectif mesurable.} Construire un tableau de bord descriptif qui calcule les exportations, les importations, le solde commercial et le taux de couverture pour les années 2019--2024. La cohérence est contrôlée en comparant la somme des chapitres HS2 au total mondial : le notebook obtient 100\,\% pour les deux flux sur les six années. Il ne s'agit pas d'un objectif de prédiction.
+
+\paragraph{Nature du problème.} Il s'agit d'une analyse descriptive et exploratoire, complétée par un partitionnement non supervisé des chapitres HS2 avec KMeans. Il n'existe pas de variable cible à prédire.
+
+\paragraph{Organisation du rapport.} Le rapport présente les approches d'analyse, les sources et la préparation des données, puis l'exploration des échanges, les indicateurs et le regroupement des produits. Les résultats sont ensuite discutés afin de dégager des recommandations commerciales.
+
+\section{État de l'art}
+\label{sec:etat}
+L'analyse du commerce extérieur repose d'abord sur des indicateurs descriptifs : exportations, importations, solde et taux de couverture. Les séries temporelles permettent ensuite de mesurer les évolutions et les tendances, mais une tendance calculée sur peu d'années doit être interprétée avec prudence. Enfin, les méthodes de partitionnement comme KMeans regroupent les produits qui présentent des profils proches. La silhouette permet d'évaluer la séparation des groupes, tandis que l'indice de Rand ajusté mesure la stabilité des regroupements \cite{comtrade,kmeans,silhouette}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Approches utilisées dans le projet}
+  \label{tab:etat}
+  \small
+  \begin{tabular}{@{}P{2.8cm} P{4.1cm} P{3.6cm} P{3.6cm} l@{}}
+    \toprule
+    Approche & Principe & Atouts & Limites & Réf.\\
+    \midrule
+    Indicateurs descriptifs & Calcul de X, M, solde et couverture & Simples et faciles à interpréter & Ne démontrent pas de causalité & \cite{comtrade}\\
+    Analyse de tendance & Pente linéaire et TCAM sur les années & Résume l'évolution temporelle & Sensible aux ruptures et à la période & \cite{comtrade}\\
+    KMeans & Regroupement de produits selon des variables standardisées & Identifie des profils similaires & Dépend de k et des variables choisies & \cite{kmeans}\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Travaux liés}
+\label{sec:travaux}
+Le projet s'appuie sur la documentation statistique d'UN Comtrade pour l'extraction et l'interprétation des données commerciales, sur la méthode KMeans pour le regroupement et sur le coefficient de silhouette pour comparer les partitions \cite{comtrade,kmeans,silhouette}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Références méthodologiques mobilisées}
+  \label{tab:travaux}
+  \small
+  \begin{tabular}{@{}P{2.6cm} P{3cm} P{2.8cm} P{3.2cm} P{3.5cm}@{}}
+    \toprule
+    Référence & Données / domaine & Méthode & Apport principal & Utilisation dans ce projet\\
+    \midrule
+    UN Comtrade & Échanges internationaux de marchandises & Statistiques douanières & Définitions et données de commerce & Source des données marocaines\\
+    MacQueen (1967) & Problèmes de classification & KMeans & Méthode de partitionnement & Regrouper les chapitres HS2\\
+    Rousseeuw (1987) & Évaluation de partitions & Silhouette & Mesure de cohésion et séparation & Choisir le nombre de groupes\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Positionnement.} Le projet reprend les indicateurs classiques du commerce extérieur et les complète par des visualisations et un regroupement exploratoire des produits. Son apport est de réunir, dans un même tableau de bord, les évolutions annuelles, les soldes par chapitre HS2 et les échanges avec des partenaires sélectionnés.
+
+\section{Jeu de données}
+\label{sec:donnees}
+\begin{itemize}
+  \item \textbf{Nom et source :} base UN Comtrade, API publique Preview, déclarant Maroc (code 504) \cite{comtrade}.
+  \item \textbf{Date d'extraction :} 10/11/2026, selon l'en-tête du notebook.
+  \item \textbf{Licence :} les conditions de réutilisation sont celles indiquées par UN Comtrade ; vérifier les conditions de citation de la source avant diffusion.
+  \item \textbf{Période et fréquence :} 2019 à 2024, données annuelles.
+  \item \textbf{Périmètre :} exportations (X) et importations (M), tous les chapitres HS2 disponibles. Pour l'analyse bilatérale, les partenaires sélectionnés sont la France, l'Espagne, l'Allemagne, l'Italie, le Royaume-Uni, les États-Unis et la Chine.
+  \item \textbf{Unité d'observation :} une ligne correspond à une année, un flux, un produit HS2 et, selon la requête, un partenaire.
+  \item \textbf{Variable cible :} aucune. Le projet est descriptif et non supervisé.
+  \item \textbf{Adéquation :} les données permettent de mesurer les flux, de comparer les produits et les partenaires et de calculer le solde et le taux de couverture.
+  \item \textbf{Limites :} l'API Preview est limitée à 500 lignes par requête. Les absences de déclaration ne signifient pas nécessairement une absence réelle d'échange. Les valeurs sont en dollars courants.
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Dictionnaire des principales variables}
+  \label{tab:dictionnaire}
+  \small
+  \begin{tabular}{@{}P{2.6cm} P{4.7cm} P{1.8cm} P{1.6cm} P{1.7cm} c@{}}
+    \toprule
+    Variable & Description & Type & Unité & Rôle & Manquants\\
+    \midrule
+    \texttt{refYear} & Année de référence & Entier & Année & Temps & 0\\
+    \texttt{flowCode} & X exportation, M importation & Catégoriel & Code & Flux & 0\\
+    \texttt{cmdCode} & Chapitre du produit HS2 & Catégoriel & Code & Produit & 0\\
+    \texttt{partnerDesc} & Pays partenaire ; 0 désigne le monde & Texte & Pays & Partenaire & 0\\
+    \texttt{primaryValue} & Valeur commerciale déclarée & Numérique & USD & Mesure & 0\\
+    \texttt{solde} & Exportations moins importations & Numérique & M USD & Indicateur & --\\
+    \texttt{couverture\_pct} & Exportations divisées par importations, fois 100 & Numérique & \% & Indicateur & --\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Exploration}
+\label{sec:exploration}
+\paragraph{Statistiques descriptives.} En 2024, l'extraction UN Comtrade utilisée dans le notebook indique 80\,568,9 M USD d'exportations et 97\,953,4 M USD d'importations. Le solde est de -17\,384,5 M USD et le taux de couverture atteint 82,3\,\%. Les importations restent donc supérieures aux exportations.
+
+\paragraph{Qualité des données.} Le notebook contrôle les doublons, les valeurs manquantes et les valeurs nulles ou négatives. Il indique zéro doublon supprimé et aucune valeur manquante sur la variable de valeur après conversion. Les années incomplètes pour l'un des deux flux mondiaux sont exclues plutôt que complétées. La somme des chapitres HS2 correspond à 100\,\% du total mondial pour les deux flux sur les six années.
+
+\insererfigure{figuir 1.png}{Évolution des exportations, des importations et du solde commercial, 2019--2024.}{fig:1}
+\noindent\textbf{Lecture de la figure~\ref{fig:1}.} Les importations dépassent les exportations pendant toute la période. Le déficit se creuse jusqu'en 2022 puis diminue dans l'extraction en 2023 et 2024.
+
+\insererfigure{f2.jpeg}{Évolution du taux de couverture, 2019--2024.}{fig:2}
+\noindent\textbf{Lecture de la figure~\ref{fig:2}.} Le taux de couverture progresse de 57,9\,\% en 2019 à 82,3\,\% en 2024. En 2024, les exportations couvrent une part plus importante des importations qu'en début de période.
+
+\section{Préparation}
+\label{sec:preparation}
+\begin{itemize}
+  \item \textbf{Nettoyage :} conversion des valeurs en millions de dollars, normalisation des codes HS2 et contrôle des doublons, valeurs manquantes et flux disponibles.
+  \item \textbf{Variables créées :} solde $=X-M$ ; taux de couverture $=100(X/M)$ ; taille $=\log_{10}(1+\overline{X}+\overline{M})$ ; spécialisation $=(\overline{X}-\overline{M})/(\overline{X}+\overline{M})$ ; croissance des exportations $=\log(1+X_{\text{fin}})-\log(1+X_{\text{début}})$.
+  \item \textbf{Encodage et mise à l'échelle :} les variables utilisées pour KMeans sont standardisées dans un pipeline. La standardisation évite qu'une variable de grande amplitude domine automatiquement les distances.
+\end{itemize}
+
+\paragraph{Prévention des fuites.}
+Le projet ne construit pas de variable cible future et n'effectue pas d'apprentissage supervisé. Le mini-backtest de tendance respecte l'ordre chronologique : pour chaque année testée, la tendance est estimée uniquement à partir des années précédentes. Les lignes « Monde » et les lignes par partenaire ne sont jamais additionnées ensemble afin d'éviter le double comptage.
+
+\section{Algorithme}
+\label{sec:algorithme}
+\paragraph{Choix.} L'algorithme de partitionnement retenu est KMeans (annexe A : méthode de clustering). Il permet de regrouper les chapitres HS2 selon leur taille commerciale, leur spécialisation et la croissance des exportations. Une classification hiérarchique de Ward est utilisée comme comparaison. Le projet n'utilise pas de modèle prédictif supervisé, car aucune cible future n'a été définie.
+
+\paragraph{Principe.} KMeans initialise $k$ centres, affecte chaque chapitre au centre le plus proche, puis recalcule les centres jusqu'à stabilisation. Le processus minimise la somme des distances au carré entre chaque observation et le centre de son groupe. L'implémentation est réalisée avec scikit-learn \cite{sklearn}.
+
+\paragraph{Formule essentielle.}
+\begin{equation}
+  \min_{C_1,\ldots,C_k}\sum_{j=1}^{k}\sum_{x_i\in C_j}\left\|x_i-\mu_j\right\|^2
+  \label{eq:principale}
+\end{equation}
+où $C_j$ désigne le groupe $j$, $x_i$ le vecteur de variables standardisées d'un chapitre HS2 et $\mu_j$ le centre du groupe.
+
+\paragraph{Paramètres appris.} KMeans estime les centres des groupes et l'affectation de chaque chapitre. Les groupes ne sont pas des catégories économiques officielles : ils résument uniquement des profils statistiques proches.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Hyperparamètres étudiés}
+  \label{tab:hyper}
+  \small
+  \begin{tabular}{@{}l P{6.4cm} l l@{}}
+    \toprule
+    Hyperparamètre & Rôle et effet attendu & Valeurs testées & Valeur retenue\\
+    \midrule
+    Nombre de groupes $k$ & Nombre de profils produits recherchés & 2, 3, 4, 5 & 4\\
+    Seuil de matérialité & Exclut les chapitres dont les échanges moyens sont quasi nuls & Seuil du notebook : 1 M USD & 96 chapitres retenus\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Protocole expérimental}
+\label{sec:protocole}
+Le tableau de bord étant descriptif, aucun découpage classique apprentissage/validation/test n'est appliqué. Deux contrôles sont utilisés : la cohérence des totaux (somme HS2 comparée au total mondial) et un mini-backtest chronologique de la tendance, ajusté uniquement sur les années antérieures à l'année prédite.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Périmètre de l'analyse et contrôles}
+  \label{tab:decoupage}
+  \small
+  \begin{tabular}{@{}l l r@{}}
+    \toprule
+    Élément & Période / règle & Résultat\\
+    \midrule
+    Analyse descriptive & 2019--2024 & 6 années\\
+    Cohérence HS2 / total & Chaque année et chaque flux & 100\,\%\\
+    Clustering & Chapitres HS2 matériels & 96 sur 97\\
+    Stabilité KMeans & 20 sous-échantillons à 80\,\% & ARI moyen 0,830 pour $k=4$\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Référence :} les indicateurs de base (X, M, solde et couverture) et la persistance, qui utilise la valeur de l'année précédente comme estimation de l'année suivante.
+  \item \textbf{Validation :} mini-backtest chronologique sur 2022--2024 ; il reste indicatif en raison du faible nombre d'années.
+  \item \textbf{Métriques :} MAE pour comparer les erreurs de tendance et de persistance ; silhouette pour évaluer la qualité de séparation des groupes ; ARI pour mesurer leur stabilité.
+  \item \textbf{Graine aléatoire :} 42.
+\end{itemize}
+
+\section{Résultats}
+\label{sec:resultats}
+\begin{table}[htbp]
+  \centering
+  \caption{Évolution du commerce extérieur marocain selon l'extraction UN Comtrade (M USD)}
+  \label{tab:resultats}
+  \small
+  \begin{tabular}{@{}rrrrr@{}}
+    \toprule
+    Année & Exportations & Importations & Solde & Couverture\\
+    \midrule
+    2019 & 29\,582,4 & 51\,048,9 & -21\,466,5 & 57,9\,\%\\
+    2020 & 27\,702,7 & 44\,526,4 & -16\,823,7 & 62,2\,\%\\
+    2021 & 36\,585,2 & 58\,677,6 & -22\,092,4 & 62,3\,\%\\
+    2022 & 42\,183,5 & 72\,577,7 & -30\,394,2 & 58,1\,\%\\
+    2023 & 42\,462,8 & 70\,645,0 & -28\,182,2 & 60,1\,\%\\
+    2024 & 80\,568,9 & 97\,953,4 & -17\,384,5 & 82,3\,\%\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\insererfigure{f3.jpeg}{Dix premiers chapitres HS2 exportés en 2024.}{fig:3}
+\paragraph{Lecture des résultats.} En 2024, le chapitre HS2 87 (véhicules autres que ferroviaires ou tramways) arrive en tête et représente 20,3\,\% des exportations observées. Les dix premiers chapitres représentent ensemble 80,9\,\% des exportations.
+
+\insererfigure{f4.jpeg}{Principaux excédents et déficits commerciaux par chapitre HS2 en 2024.}{fig:4}
+\paragraph{Analyse des résultats.} Le chapitre 27 (combustibles minéraux et huiles minérales) présente le déficit sectoriel le plus important, avec -10\,973 M USD. Les cinq plus grands déficits sectoriels totalisent -28\,334 M USD.
+
+\insererfigure{f5.jpeg}{Échanges commerciaux avec les partenaires sélectionnés en 2024.}{fig:5}
+\noindent Parmi les partenaires sélectionnés, l'Espagne est le premier client en 2024 et représente 22,6\,\% des exportations totales observées. Le déficit bilatéral le plus élevé dans cette sélection concerne la Chine (-9\,908 M USD).
+
+\insererfigure{f6.jpeg}{Carte de chaleur des soldes par chapitre HS2 et partenaire en 2024.}{fig:6}
+\noindent Cette carte permet de repérer les combinaisons produit-partenaire associées aux principaux excédents et déficits. Les cases vides doivent être interprétées avec prudence, car elles peuvent correspondre à des données non déclarées.
+
+\insererfigure{f7.jpeg}{Tendances linéaires des exportations, des importations et du solde.}{fig:7}
+Les pentes estimées sont de 8\,708,88 M USD par an pour les exportations ($R^2=0,71$) et de 9\,336,52 M USD par an pour les importations ($R^2=0,84$). Le $R^2$ du solde est faible (0,04), ce qui indique que la tendance linéaire explique peu ses variations.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Évaluation exploratoire des regroupements}
+  \label{tab:clusters}
+  \small
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Méthode & Nombre de groupes & Silhouette & Stabilité ARI\\
+    \midrule
+    KMeans & 4 & 0,340 & 0,830\\
+    Ward & 4 & 0,262 & --\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\insererfigure{f8.jpeg}{Regroupement exploratoire des chapitres HS2 par KMeans ($k=4$).}{fig:8}
+
+\paragraph{Illustration des résultats.} Le groupe 0 comprend 13 chapitres, le groupe 1 en comprend 40, le groupe 2 en comprend 22 et le groupe 3 en comprend 21. Les profils médians montrent notamment des groupes davantage orientés vers l'importation et un groupe présentant une spécialisation exportatrice médiane positive.
+
+\section{Discussion des résultats}
+\label{sec:discussion}
+\paragraph{Réponse à l'objectif.} L'objectif descriptif est atteint : les indicateurs ont été calculés sur six années et le contrôle HS2/total atteint 100\,\% pour les deux flux dans l'extraction du notebook.
+
+\paragraph{Interprétation.} Le déficit global reste négatif en 2024, mais il est moins élevé que celui observé en 2022 dans cette extraction. Le poids du chapitre 87 montre l'importance des exportations automobiles, tandis que le déficit du chapitre 27 souligne le poids des produits énergétiques importés. Ces résultats décrivent des associations et des répartitions ; ils ne prouvent pas de causalité.
+
+\paragraph{Surapprentissage et généralisation.} La notion de surapprentissage d'un modèle prédictif ne s'applique pas directement au tableau de bord. Pour le clustering, la stabilité ARI moyenne de 0,830 indique une bonne reproductibilité relative des groupes dans les sous-échantillons testés, mais elle ne garantit pas leur validité économique.
+
+\paragraph{Comparaison avec les travaux liés.} Les résultats utilisent les statistiques commerciales définies par UN Comtrade et appliquent les méthodes de regroupement et d'évaluation décrites dans les références méthodologiques. Le projet ne prétend pas reproduire une étude empirique externe particulière.
+
+\paragraph{Limites et biais.} L'API Preview est limitée à 500 lignes par requête. Les données sont exprimées en dollars courants et peuvent être révisées. Les déclarations miroir des partenaires peuvent différer des déclarations marocaines. La période de six années est courte pour établir des prévisions. Les données manquantes dans une combinaison produit-partenaire ne provent pas l'absence d'échange.
+
+\paragraph{Pistes d'amélioration.} Premièrement, compléter les données par les séries officielles de l'Office des Changes et harmoniser les unités et les périmètres. Deuxièmement, approfondir l'analyse des produits prioritaires au niveau HS4 ou HS6 et actualiser automatiquement le tableau de bord à chaque nouvelle publication.
+
+\section{Conclusion}
+\label{sec:conclusion}
+Ce projet a construit un tableau de bord descriptif du commerce extérieur marocain pour 2019--2024. Selon l'extraction UN Comtrade du notebook, les exportations atteignent 80\,568,9 M USD en 2024 contre 97\,953,4 M USD d'importations, soit un déficit de 17\,384,5 M USD et une couverture de 82,3\,\%. Le chapitre 87 domine les exportations, tandis que le chapitre 27 présente le déficit sectoriel le plus élevé. Le tableau de bord facilite ainsi le suivi des produits et partenaires à surveiller. Une prochaine étape serait d'intégrer des données officielles harmonisées et des mises à jour régulières.
+
+\begin{thebibliography}{9}
+  \bibitem{comtrade} United Nations Statistics Division, \textit{UN Comtrade API Documentation}, API publique Preview, \url{https://uncomtrade.org/docs/un-comtrade-api/}, consultée le 10/11/2026.
+  \bibitem{kmeans} J. MacQueen, « Some Methods for Classification and Analysis of Multivariate Observations », \textit{Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability}, 1967.
+  \bibitem{silhouette} P. J. Rousseeuw, « Silhouettes: A graphical aid to the interpretation and validation of cluster analysis », \textit{Journal of Computational and Applied Mathematics}, vol. 20, p. 53--65, 1987.
+  \bibitem{sklearn} F. Pedregosa \textit{et al.}, « Scikit-learn: Machine Learning in Python », \textit{Journal of Machine Learning Research}, vol. 12, p. 2825--2830, 2011.
+\end{thebibliography}
+
+\end{document}
